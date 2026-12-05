@@ -15,7 +15,18 @@ public class Program
 
         builder.Services.AddControllers();
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-        builder.Services.AddOpenApi();
+        builder.Services.AddOpenApi(options =>
+        {
+            options.AddSchemaTransformer((schema, context, _) =>
+            {
+                if (context.JsonTypeInfo.Type == typeof(int))
+                {
+                    schema.Type = Microsoft.OpenApi.JsonSchemaType.Integer;
+                    schema.Pattern = null;
+                }
+                return Task.CompletedTask;
+            });
+        });
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
         builder.Services.AddDbContext<AppDBContext>(options => options.UseNpgsql(connectionString));
         var app = builder.Build();
