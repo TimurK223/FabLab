@@ -1,8 +1,8 @@
 ﻿using System.Runtime.CompilerServices;
 using Api.Models;
-namespace Api.DTOs;
+namespace Api.DTOs.UserDTOs;
 
-public sealed record class UserResponseDto
+public class UserResponseDto
 {
     public required string Code { get; init; }
     public required string Name { get; init; }
