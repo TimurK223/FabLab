@@ -6,15 +6,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Api.Repository;
 
-public class DeviceRepository : IDeviceRepository
+public class DeviceRepository(AppDBContext context) : IDeviceRepository
 {
-    private readonly AppDBContext _context;
+    private readonly AppDBContext _context = context;
 
-    public DeviceRepository(AppDBContext context)
-    {
-        _context = context;
-    }
-    public async Task<Device> CreateDeviceAsync(CreateDeviceRequestDto deviceDto)
+    public Device CreateDevice(CreateDeviceRequestDto deviceDto)
     {
         return new Device() { Name = deviceDto.Name.ToLower() };
     }

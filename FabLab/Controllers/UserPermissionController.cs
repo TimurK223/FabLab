@@ -4,20 +4,16 @@ using Api.DTOs.UserPermissionsDTOs;
 using Api.Interfaces;
 using Api.Repository;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Api.Controllers;
 
 [Route("api/permissions")]
 [ApiController]
-public class UserPermissionController : ControllerBase
+public class UserPermissionController(AppDBContext context, IUserPermissionRepository upRepository) : ControllerBase
 {
-    private readonly AppDBContext _context;
-    private readonly IUserPermissionRepository _upRepository;
-    public UserPermissionController(AppDBContext context, IUserPermissionRepository upRepository)
-    {
-        _context = context;
-        _upRepository = upRepository;
-    }
+    private readonly AppDBContext _context = context;
+    private readonly IUserPermissionRepository _upRepository = upRepository;
 
     [HttpGet]
     public async Task<IActionResult> GetAll()
@@ -52,9 +48,20 @@ public class UserPermissionController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateDeviceAsync([FromBody] CreatePermissionRequest permissionDto)
+    public async Task<IActionResult> CreateDeviceAsync([FromBody] CreatePermissionRequest request)
     {
-        var permissions = await _upRepository.CreateUserPermissionAsync(permissionDto);
+        bool userExists = await _context.User.AnyAsync(u => u.Id == request.UserId);
+        if (!userExists)
+        {
+            return BadRequest($"Пользователь с Id = {request.UserId} не найден.");
+        }
+
+        bool deviceExists = await _context.Device.AnyAsync(d => d.Id == request.DeviceId);
+        if (!deviceExists)
+        {
+            return BadRequest($"Устройство с Id = {request.DeviceId} не найдено.");
+        }
+        var permissions = _upRepository.CreateUserPermission(request);
         _context.Add(permissions);
         await _context.SaveChangesAsync();
 

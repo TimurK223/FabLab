@@ -10,15 +10,10 @@ namespace Api.Controllers;
 
 [Route("api/users")]
 [ApiController]
-public class UserController : ControllerBase
+public class UserController(AppDBContext context, IUserRepository userRepository) : ControllerBase
 {
-    private readonly AppDBContext _context;
-    private readonly IUserRepository _userRepository;
-    public UserController(AppDBContext context, IUserRepository userRepository)
-    {
-        _context = context;
-        _userRepository = userRepository;
-    }
+    private readonly AppDBContext _context = context;
+    private readonly IUserRepository _userRepository = userRepository;
 
     [HttpGet]
     public async Task<IActionResult> GetAll()
@@ -59,7 +54,7 @@ public class UserController : ControllerBase
 
     public async Task<IActionResult> CreateUserAsync([FromBody] CreateUserRequestDto userDto)
     {
-        var user = await _userRepository.CreateUserAsync(userDto);
+        var user = _userRepository.CreateUser(userDto);
         _context.Add(user);
         await _context.SaveChangesAsync();
 

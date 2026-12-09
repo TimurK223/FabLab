@@ -10,16 +10,10 @@ namespace Api.Controllers;
 [Route("api/devices")]
 [ApiController]
 
-public class DeviceController : ControllerBase
+public class DeviceController(AppDBContext context, IDeviceRepository deviceRepository) : ControllerBase
 {
-    private readonly AppDBContext _context;
-    private readonly IDeviceRepository _deviceRepository;
-    public DeviceController(AppDBContext context, IDeviceRepository deviceRepository)
-    {
-        _context = context;
-        _deviceRepository = deviceRepository;
-    }
-
+    private readonly AppDBContext _context = context;
+    private readonly IDeviceRepository _deviceRepository = deviceRepository;
 
     [HttpGet]
     public async Task<IActionResult> GetAll()
@@ -57,7 +51,7 @@ public class DeviceController : ControllerBase
 
     public async Task<IActionResult> CreateDeviceAsync([FromBody] CreateDeviceRequestDto deviceDto)
     {
-        var device = await _deviceRepository.CreateDeviceAsync(deviceDto);
+        var device = _deviceRepository.CreateDevice(deviceDto);
         _context.Add(device);
         await _context.SaveChangesAsync();
 

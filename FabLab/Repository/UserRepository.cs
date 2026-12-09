@@ -9,13 +9,28 @@ using Api.DTOs.UserDTOs;
 
 namespace Api.Repository;
 
-public class UserRepository : IUserRepository
+public class UserRepository(AppDBContext context) : IUserRepository
 {
-    private readonly AppDBContext _context;
+    private readonly AppDBContext _context = context;
 
-    public UserRepository(AppDBContext context)
+    public User CreateUser(CreateUserRequestDto userDto)
     {
-        _context = context;
+        var code = Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
+        var find = _context.User.FirstOrDefault(u => u.Code == code);
+        while (find is not null)
+        {
+            code = Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
+            find = _context.User.FirstOrDefault(u => u.Code == code);
+        }
+
+        return new User()
+        {
+            Code = code,
+            Name = userDto.Name.ToLower(),
+            SecondName = userDto.SecondName.ToLower(),
+            Surname = userDto.Surname.ToLower(),
+            Email = userDto.Email,
+        };
     }
 
     public async Task<List<User>> GetAllAsync()
@@ -35,26 +50,6 @@ public class UserRepository : IUserRepository
             u.Name == userName.Name.ToLower() &&
             u.SecondName == userName.SecondName.ToLower() &&
             u.Surname == userName.Surname.ToLower());
-    }
-
-    public async Task<User> CreateUserAsync(CreateUserRequestDto userDto)
-    {
-        var code = Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
-        var find = _context.User.FirstOrDefault(u => u.Code == code);
-        while (find is not null)
-        {
-            code = Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
-            find = _context.User.FirstOrDefault(u => u.Code == code); 
-        }
-
-        return new User()
-        {
-            Code = code,
-            Name = userDto.Name.ToLower(),
-            SecondName = userDto.SecondName.ToLower(),
-            Surname = userDto.Surname.ToLower(),
-            Email = userDto.Email,
-        };
     }
 
     public void UpdateUser(User user, UpdateUserDto request)

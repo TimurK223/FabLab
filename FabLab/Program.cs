@@ -34,6 +34,7 @@ public class Program
 
         builder.Services.AddScoped<IUserRepository, UserRepository>();
         builder.Services.AddScoped<IDeviceRepository, DeviceRepository>();
+        builder.Services.AddScoped<IUserPermissionRepository, UserPermissionRepository>();
 
         var app = builder.Build();
 

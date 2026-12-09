@@ -5,10 +5,10 @@ namespace Api.Interfaces;
 
 public interface IUserRepository
 {
+    User CreateUser(CreateUserRequestDto userDto);
     Task<List<User>> GetAllAsync();
     Task<User?> GetByIdAsync(int id);
     Task<User?> GetByNameAsync(UserNameDto user);
-    Task<User> CreateUserAsync(CreateUserRequestDto userDto);
-
+   
     void UpdateUser(User user, UpdateUserDto request);
 }
