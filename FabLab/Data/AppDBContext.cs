@@ -4,9 +4,9 @@ namespace Api.Data;
 
 public class AppDBContext : DbContext
 {
-    public DbSet<User> User { get; set; } 
-    public DbSet<Device> Device { get; set; } 
-    public DbSet<UserPermission> UserPermission { get; set; } 
+    public DbSet<User> Users { get; set; } 
+    public DbSet<Device> Devices { get; set; } 
+    public DbSet<UserPermission> UserPermissions { get; set; } 
     public AppDBContext(DbContextOptions dbContextOptions)
         : base(dbContextOptions)
     {
