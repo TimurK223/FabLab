@@ -8,7 +8,7 @@ using System.Formats.Asn1;
 
 namespace Api.Controllers;
 
-[Route("api/user")]
+[Route("api/users")]
 [ApiController]
 public class UserController : ControllerBase
 {

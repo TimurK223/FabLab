@@ -32,9 +32,9 @@ public class UserRepository : IUserRepository
     {
         return await _context.User
         .FirstOrDefaultAsync(u =>
-            u.Name == userName.Name &&
-            u.SecondName == userName.SecondName &&
-            u.Surname == userName.Surname);
+            u.Name == userName.Name.ToLower() &&
+            u.SecondName == userName.SecondName.ToLower() &&
+            u.Surname == userName.Surname.ToLower());
     }
 
     public async Task<User> CreateUserAsync(CreateUserRequestDto userDto)
@@ -50,9 +50,9 @@ public class UserRepository : IUserRepository
         return new User()
         {
             Code = code,
-            Name = userDto.Name,
-            SecondName = userDto.SecondName,
-            Surname = userDto.Surname,
+            Name = userDto.Name.ToLower(),
+            SecondName = userDto.SecondName.ToLower(),
+            Surname = userDto.Surname.ToLower(),
             Email = userDto.Email,
         };
     }
@@ -60,10 +60,10 @@ public class UserRepository : IUserRepository
     public void UpdateUser(User user, UpdateUserDto request)
     {
         user.Code = request.Code ?? user.Code;
-        user.Name = request.Name ?? user.Name;
-        user.SecondName = request.SecondName ?? user.SecondName;
-        user.Surname = request.Surname ?? user.Surname;
-        user.Email = request.Email ?? user.Email;
+        user.Name = request.Name?.ToLower() ?? user.Name;
+        user.SecondName = request.SecondName?.ToLower() ?? user.SecondName;
+        user.Surname = request.Surname?.ToLower() ?? user.Surname;
+        user.Email = request.Email?.ToLower() ?? user.Email;
         user.Permissions = request.Permissions ?? user.Permissions;
     }
 }

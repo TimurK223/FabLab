@@ -5,10 +5,9 @@ namespace Api.Interfaces;
 
 public interface IDeviceRepository
 {
+    Task<Device> CreateDeviceAsync(CreateDeviceRequestDto deviceDto);
     Task<List<Device>> GetAllAsync();
-    Task<Device> GetByIdAsync(int id);
-    Task<Device?> GetByNameAsync(DeviceNameDto user);
-    Task<Device> CreateDeviceAsync(CreateDeviceRequestDto userDto);
-
-    void UpdateDevice(Device user, UpdateDeviceDto request);
+    Task<Device?> GetByIdAsync(int id);
+    Task<Device?> GetByNameAsync(DeviceNameDto device);
+    void UpdateDevice(Device device, UpdateDeviceDto request);
 }
