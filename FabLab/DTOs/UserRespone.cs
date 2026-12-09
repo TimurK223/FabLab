@@ -4,7 +4,7 @@ namespace Api.DTOs;
 
 public sealed record class UserResponseDto
 {
-    public required int Code { get; init; }
+    public required string Code { get; init; }
     public required string Name { get; init; }
     public required string SecondName { get; init; }
     public required string Surname { get; init; }

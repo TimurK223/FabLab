@@ -2,6 +2,8 @@ using Scalar.AspNetCore;
 using Npgsql.EntityFrameworkCore.PostgreSQL;
 using Api.Data;
 using Microsoft.EntityFrameworkCore;
+using Api.Interfaces;
+using Api.Repository;
 
 namespace FabLab.Api;
 
@@ -29,6 +31,7 @@ public class Program
         });
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
         builder.Services.AddDbContext<AppDBContext>(options => options.UseNpgsql(connectionString));
+        builder.Services.AddScoped<IUserRepository, UserRepository>();
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
